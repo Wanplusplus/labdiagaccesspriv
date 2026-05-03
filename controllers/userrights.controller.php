@@ -47,5 +47,32 @@ class ControllerUserRights{
 				}
 			
 		}
+
 	}
+
+	static public function ctrValidateUser(){
+				if(isset($_POST["validateUser"])){
+					if(empty($_POST["currentuser"]) || empty($_POST["currentpass"])){
+						echo json_encode(["error" => "Fields cannot be empty"]);
+						return;
+					}
+					
+					$answer = (new ModelUserRights)->mdlValidateUser($_POST["currentuser"], $_POST["currentpass"]);
+					if($answer){
+						echo json_encode(["success" => true, "message" => "User validated"]);
+					}else{
+						echo json_encode(["success" => false, "message" => "Invalid login credentials"]);
+					}
+				}
+			}
+
+			static public function ctrResetUserCredentials($newuser, $newpass, $currentuser){
+				$answer = (new ModelUserRights)->mdlResetCredentials($newuser, $newpass, $currentuser);
+				if($answer){
+					echo "ok";
+				}else{
+					echo "error";
+				}
+			}
+
 }

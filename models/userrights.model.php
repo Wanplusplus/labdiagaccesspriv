@@ -15,6 +15,31 @@ class ModelUserRights{
 		return $stmt -> fetch();
 	}
 
+	static public function mdlValidateUser($currentuser, $currentpass){
+		$stmt = (new Connection)->connect()->prepare("SELECT * FROM userrights WHERE username = :currentuser AND upassword = :currentpass");
+		$stmt -> bindParam(":currentuser", $currentuser, PDO::PARAM_STR);
+		$stmt -> bindParam(":currentpass", $currentpass, PDO::PARAM_STR);
+		$stmt -> execute();
+		return $stmt -> fetch();
+	}
+
+	static public function mdlResetCredentials($currentuser, $currentpass, $newuser, $newpass){
+		$stmt = (new Connection)->connect()->prepare("UPDATE userrights SET username = :newuser, upassword = :newpass WHERE username = :currentuser AND upassword = :currentpass");
+		$stmt -> bindParam(":currentuser", $currentuser, PDO::PARAM_STR);
+		$stmt -> bindParam(":currentpass", $currentpass, PDO::PARAM_STR);
+		$stmt -> bindParam(":newuser", $newuser, PDO::PARAM_STR);
+		$stmt -> bindParam(":newpass", $newpass, PDO::PARAM_STR);
+		
+		if($stmt -> execute()){
+			return "ok";
+		}else{
+			return "error";
+		}
+		
+		$stmt -> close();
+		$stmt = null;
+	}
+
 	static public function mdlAddLogin($empid){
 		$db = new Connection();
 		$pdo = $db->connect();

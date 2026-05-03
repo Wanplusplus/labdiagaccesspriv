@@ -99,7 +99,8 @@
                     'report1',
                     'report2',
                     'accessprivilege',
-                    'logout'
+                    'logout',
+                    'resetcredentials'
                 ];
 
                 if (in_array($route, $allowedRoutes)) {
@@ -189,7 +190,8 @@
         "diagnostics" => ["diagnostics.js"],
         "report1" => ["report1.js"],
         "report2" => ["report2.js"],
-        "accessprivilege" => ["accessprivilege.js"]
+        "accessprivilege" => ["accessprivilege.js"],
+        "resetcredentials" => ["resetcredentials.js"]
       ];
 
       if (array_key_exists($route, $routeScripts)) {
